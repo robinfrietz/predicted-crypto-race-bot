@@ -24,8 +24,8 @@ const SYMBOLS = [
   { symbol: 'SOL-USD', coinbase: 'SOL-USD', cap: 0.06 },
 ];
 const MAX_EXPOSURE = 0.3;
-const DRIFT_BAND = 0.012; // rebalance when weight is off target by >1.2% of equity
-const MIN_NOTIONAL = 250;
+const DRIFT_BAND = 0.0015; // rebalance when weight is off target by >0.15% of equity
+const MIN_NOTIONAL = 150;
 
 if (!KEY) {
   console.error('CT_API_KEY is required');
