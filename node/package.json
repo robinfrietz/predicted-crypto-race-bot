@@ -1,0 +1,1 @@
+{"name":"predicted-crypto-race-bot","private":true,"scripts":{"bot":"node bot.mjs"},"type":"module","version":"1.0.0"}
