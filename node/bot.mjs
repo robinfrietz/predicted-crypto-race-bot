@@ -113,7 +113,7 @@ async function tick(state) {
   const equity = Number(account.equity ?? account.cash ?? 100000);
   const positions = await api('/v1/positions');
   const held = {};
-  for (const p of positions.positions ?? positions ?? []) {
+  for (const p of positions.items ?? positions.positions ?? []) {
     held[p.symbol] = Number(p.qty ?? p.quantity ?? 0);
   }
   console.log(new Date().toISOString(), 'equity', equity.toFixed(2), 'held', held);
