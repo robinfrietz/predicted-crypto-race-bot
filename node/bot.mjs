@@ -24,8 +24,8 @@ const SYMBOLS = [
   { symbol: 'SOL-USD', coinbase: 'SOL-USD', cap: 0.06 },
 ];
 const MAX_EXPOSURE = 0.3;
-const DRIFT_BAND = 0.0015; // rebalance when weight is off target by >0.15% of equity
-const MIN_NOTIONAL = 150;
+const DRIFT_BAND = 0.0004; // rebalance when weight is off target by >0.04% of equity
+const MIN_NOTIONAL = 100;
 
 if (!KEY) {
   console.error('CT_API_KEY is required');
@@ -86,7 +86,7 @@ function updateEma(state, symbol, price) {
 // Trend strength in [-1, 1]: EMA spread normalized by price, saturated.
 function trendScore(ema, price) {
   const spread = (ema.fast - ema.slow) / price;
-  return Math.max(-1, Math.min(1, spread * 60));
+  return Math.max(-1, Math.min(1, spread * 120));
 }
 
 async function placeOrder(state, symbol, side, qty) {
